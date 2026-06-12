@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Scroll Down</title>
+</head>
+<body>
+
+<div class="titre">
+    <h1>Aurane De Wachter</h1>
+    <h3>Artiste Contemporaine</h3>
+    <a href="#container" class="btn">Menu</a>
+</div>
+
+<section>
+    <div class="titre_cercle">
+        <h1>Aurane De Wachter</h1>
+        <h3>Artiste Contemporaine</h3>
+    </div>
+</section>
+
+<div id="container">
+    <nav>
+        <ul class="menu-list active" id="menu-principal">
+            <li><a href="#" id="btn-travaux">Travaux</a></li>
+            <li><a href="#">Présentation</a></li>
+            <li><a href="#">Expos</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <ul class="menu-list" id="menu-travaux">
+            <li class="back-item"><a href="#" id="btn-back">&times; Retour</a></li>
+            <li><a href="peinture.html">Peinture</a></li>
+            <li><a href="#">Dessins</a></li>
+            <li><a href="#">Numérique</a></li>
+            <li><a href="#">Sculture</a></li>
+        </ul>
+    </nav>
+</div>
+
+
+
+
+
+<script>
+    const section = document.querySelector('section');
+    const mainTitle = document.querySelector('.titre_cercle');
+
+    console.log(section)
+
+    window.addEventListener('scroll',()=>{
+        let value = document.documentElement.scrollTop || window.scrollY || window.pageYOffset || document.body.scrollTop
+
+        const delay = 750;
+
+        let animateValue = value - delay;
+        if (animateValue < 0) animateValue = 0;
+
+        section.style.clipPath = "circle("+ value +"px at center center)"
+
+        let opacityValue = 1 - (animateValue / 500)
+
+        if(opacityValue < 0) opacityValue = 0;
+        if(opacityValue > 1) opacityValue = 1;
+
+        mainTitle.style.opacity = opacityValue;
+    })
+
+
+
+    const menuPrincipal = document.getElementById('menu-principal');
+    const menuTravaux = document.getElementById('menu-travaux');
+    const btnTravaux = document.getElementById('btn-travaux');
+    const btnBack = document.getElementById('btn-back')
+
+    btnTravaux.addEventListener('click',(e)=>{
+        e.preventDefault();
+        menuPrincipal.classList.remove('active');
+
+        setTimeout(()=>{
+            menuTravaux.classList.add('active');
+        }, 150);
+    })
+
+    btnBack.addEventListener('click',(e)=>{
+        e.preventDefault();
+        menuTravaux.classList.remove('active');
+
+        setTimeout(()=>{
+            menuPrincipal.classList.add('active');
+        }, 150);
+    })
+</script>
+
+
+
+
+</body>
+</html>
